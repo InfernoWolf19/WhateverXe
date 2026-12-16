@@ -206,7 +206,7 @@ inline void panelFacts(const uint8_t *b,size_t header,size_t size,Ports &ports,c
             // Display12 consumes panel.valid during early controller
             // admission. Never add inferred requirements to that path.
             const auto adapter=displayAdapter(family);
-            if(complete && !matches && (adapter==DisplayAdapter::ADLP || adapter==DisplayAdapter::ADLN))
+            if((complete || (requested==0xff && !identity)) && !matches && (adapter==DisplayAdapter::ADLP || adapter==DisplayAdapter::ADLN))
                 ports.panel.inferred=true;
             else ports.panel={};
             return;
